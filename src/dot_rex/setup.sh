@@ -22,7 +22,8 @@ rex do client.setting.terminal.cursor.shader value=comet
 rex do client.setting.terminal.scrolling.smooth value=true
 rex do client.setting.terminal.colors.contrast value=true
 rex do client.setting.terminal.selection.copy_on_select value=true
-rex do client.setting.remote_hosts.ssh.agent value=bitwarden
+rex do client.setting.remote_hosts.ssh.agent value=custom
+rex do client.setting.remote_hosts.ssh.custom_path value="$HOME/.bitwarden-ssh-agent.sock"
 
 cat <<'EOF'
 Gotowe. Ręcznie w Settings (brak akcji w Rex):
