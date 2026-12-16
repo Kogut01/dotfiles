@@ -33,3 +33,12 @@
       description: Instalacja Rex Server
       stdout: true
       stderr: true
+
+- link:
+    ~/.local/share/fonts/meslo: ../data/fonts/meslo/ttf
+
+- shell:
+    - command: 'if command -v fc-cache >/dev/null 2>&1; then fc-cache -f ~/.local/share/fonts; fi'
+      description: Odświeżenie listy czcionek
+      stdout: true
+      stderr: true
