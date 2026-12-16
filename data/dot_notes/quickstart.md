@@ -7,7 +7,7 @@
 6. `dotbot -c dotbot.common.yml dotbot.macos.yml`
 7. `install -m 600 dot_zsh/conf/30-secrets.zsh.example dot_zsh/conf/30-secrets.zsh` i wpisz w nim tokeny.
 8. Rex: zainstaluj aplikację ze strony [superlogical.com/rex/download](https://www.superlogical.com/rex/download), w Settings > General > Client Info włącz Remote Control, potem w terminalu Rexa uruchom `~/.config/rex/setup.sh`.
-9. Rex, ręcznie w Settings: Clipboard read access na Ask i przezroczystość okna (skrypt wypisze, gdzie to jest).
+9. Rex, ręcznie w Settings: Terminal > Permissions > Clipboard read access na Ask.
 
 # 🐧 Debian
 1. `sudo apt update`
