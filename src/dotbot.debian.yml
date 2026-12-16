@@ -34,6 +34,12 @@
       stdout: true
       stderr: true
 
+- shell:
+    - command: 'if [ -z "$GITHUB_ACTIONS" ] && [ "$(loginctl show-user "$USER" -p Linger --value 2>/dev/null)" != "yes" ]; then sudo loginctl enable-linger "$USER"; fi'
+      description: Włączenie linger, żeby Rex Server działał po wylogowaniu
+      stdout: true
+      stderr: true
+
 - link:
     ~/.local/share/fonts/meslo: ../data/fonts/meslo/ttf
 
