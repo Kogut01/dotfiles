@@ -17,3 +17,17 @@ updates:
     groups:
       actions-group:
         patterns: ["*"]
+
+  - package-ecosystem: 'pip'
+    directory: '/'
+
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '19:00'
+      timezone: 'Europe/Warsaw'
+
+    commit-message:
+      prefix: 'deps: '
+
+    open-pull-requests-limit: 5

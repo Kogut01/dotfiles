@@ -10,10 +10,7 @@ on:
         types: [opened, reopened]
 
 permissions:
-    statuses: read
     contents: read
-    issues: write
-    pull-requests: write
 
 jobs:
     pr-automation:
@@ -21,14 +18,19 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 5
 
+        permissions:
+            contents: read
+            issues: write
+            pull-requests: write
+
         steps:
         - name: 👤 Git -- Assign Reviewers and Author
-          uses: kentaro-m/auto-assign-action@v2.0.2
+          uses: kentaro-m/auto-assign-action@0a2c53d3721e4c5cfcce6afd4014aecc337979f6 # v2.0.2
           with:
             configuration-path: '.github/config.assign.yml'
 
         - name: 🏷️ Git -- Apply Labels
-          uses: TimonVS/pr-labeler-action@v5
+          uses: TimonVS/pr-labeler-action@f9c084306ce8b3f488a8f3ee1ccedc6da131d1af # v5.0.0
           with:
             repo-token: ${{ secrets.GITHUB_TOKEN }}
             configuration-path: .github/config.labels.yml
