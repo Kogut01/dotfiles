@@ -1,5 +1,6 @@
 - link:
     ~/.config/ghostty: ./dot_ghostty
+    ~/.config/rex: ./dot_rex
     ~/.config/zed/settings.json: ./dot_zed/settings.json
     ~/.hushlogin: ./dot_hushlogin/hushlogin
 
@@ -11,10 +12,12 @@
 
 - shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ]; then brew bundle --file=./dot_brew/brewfile_macos; fi'
+      description: Instalacja pakietów z brewfile_macos
       stdout: true
       stderr: true
 
 - shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ] && [ "$(basename "$SHELL")" != "zsh" ]; then sudo chsh -s "$(command -v zsh)" "$USER"; fi'
+      description: Ustawienie zsh jako domyślnej powłoki
       stdout: true
       stderr: true

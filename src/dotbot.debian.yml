@@ -1,19 +1,35 @@
 - shell:
+    - command: 'if [ -z "$GITHUB_ACTIONS" ] && ! locale -a 2>/dev/null | grep -qix "pl_PL.utf8"; then sudo apt install -y locales && sudo sed -i "/^# *pl_PL.UTF-8 UTF-8/s/^# *//" /etc/locale.gen && (grep -qx "pl_PL.UTF-8 UTF-8" /etc/locale.gen || echo "pl_PL.UTF-8 UTF-8" | sudo tee -a /etc/locale.gen >/dev/null) && sudo locale-gen; fi'
+      description: Generowanie locale pl_PL.UTF-8
+      stdout: true
+      stderr: true
+
+- shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ]; then brew bundle --file=./dot_brew/brewfile_debian; fi'
+      description: Instalacja pakietów z brewfile_debian
       stdout: true
       stderr: true
 
 - shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ] && ! command -v zsh >/dev/null 2>&1; then sudo apt install -y zsh; fi'
+      description: Instalacja zsh
       stdout: true
       stderr: true
 
 - shell:
-    - command: 'if [ -z "$GITHUB_ACTIONS" ]; command -v zsh | sudo tee -a /etc/shells; fi'
+    - command: 'if [ -z "$GITHUB_ACTIONS" ] && ! grep -qx "$(command -v zsh)" /etc/shells; then command -v zsh | sudo tee -a /etc/shells; fi'
+      description: Dopisanie zsh do /etc/shells
       stdout: true
       stderr: true
 
 - shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ] && [ "$(basename "$SHELL")" != "zsh" ]; then sudo chsh -s "$(command -v zsh)" "$USER"; fi'
+      description: Ustawienie zsh jako domyślnej powłoki
+      stdout: true
+      stderr: true
+
+- shell:
+    - command: 'if [ -z "$GITHUB_ACTIONS" ] && [ ! -x "$HOME/.local/bin/rex" ]; then curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user; fi'
+      description: Instalacja Rex Server
       stdout: true
       stderr: true

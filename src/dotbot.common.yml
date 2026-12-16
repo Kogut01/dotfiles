@@ -2,6 +2,7 @@
     link:
       create: true
       relink: true
+      backup: true
     create:
       mode: 0700
 
@@ -11,7 +12,15 @@
     "~/.config":
       recursive: true
 
+- shell:
+    - command: 'if [ -f ~/.claude/settings.json ] && [ ! -L ~/.claude/settings.json ] && [ ! -e dot_claude/settings.json ]; then mv ~/.claude/settings.json dot_claude/settings.json; fi'
+      description: Przeniesienie lokalnych ustawień Claude Code do repo
+
 - link:
+    ~/.claude/settings.json:
+      path: ./dot_claude/settings.json
+      if: '[ -f dot_claude/settings.json ]'
+    ~/.claude/CLAUDE.md: ./dot_claude/CLAUDE.md
     ~/.config/bat: ./dot_bat
     ~/.config/btop: ./dot_btop
     ~/.config/fastfetch: ./dot_fastfetch

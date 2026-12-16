@@ -4,7 +4,7 @@
 
 # `.dotfiles`
 
-Spersonalizowane środowisko pracy — kompletna konfiguracja mojego systemu i ulubionych narzędzi [Quickstart](../data/dot_notes/quickstart.md).
+Spersonalizowane środowisko pracy: kompletna konfiguracja mojego systemu i ulubionych narzędzi [Quickstart](../data/dot_notes/quickstart.md).
 
 [![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=flat-square&logo=linux&logoColor=black)](#-linux)
 [![macOS](https://img.shields.io/badge/macOS-supported-000000?style=flat-square&logo=apple&logoColor=white)](#-macos)
@@ -23,6 +23,7 @@ Spersonalizowane środowisko pracy — kompletna konfiguracja mojego systemu i u
 | 🦇 `bat` | [dot_bat](../src/dot_bat/) |
 | 🍺 `homebrew` | [dot_brew](../src/dot_brew/) |
 | 📈 `btop` | [dot_btop](../src/dot_btop/) |
+| 🤖 `claude code` | [dot_claude](../src/dot_claude/) |
 | 🚀 `fastfetch` | [dot_fastfetch](../src/dot_fastfetch/) |
 | 🔦 `fd` | [dot_fd](../src/dot_fd/) |
 | 👻 `ghostty` | [dot_ghostty](../src/dot_ghostty/) |
@@ -33,6 +34,7 @@ Spersonalizowane środowisko pracy — kompletna konfiguracja mojego systemu i u
 | 🗻 `hyprpanel` | [dot_hyprpanel](../src/dot_hyprpanel/) |
 | 📦 `lsd` | [dot_lsd](../src/dot_lsd/) |
 | 📝 `neovim` | [dot_nvim](../src/dot_nvim/) |
+| 🦖 `rex` | [dot_rex](../src/dot_rex/) |
 | 🔍 `rofi` | [dot_rofi](../src/dot_rofi/) |
 | 🐚 `zsh` | [dot_zsh](../src/dot_zsh/) |
 | 🌟 `starship` | [dot_starship](../src/dot_starship/) |

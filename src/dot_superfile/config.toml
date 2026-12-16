@@ -1,7 +1,7 @@
 # -----------
 # 0. General
 # -----------
-theme = 'catppuccin'
+theme = 'dracula'
 editor = "nvim"
 default_sort_type = 3
 ignore_missing_fields = true
