@@ -3,6 +3,12 @@
 
 set -eu
 
+if [ -z "${REX_CLIENT:-}" ]; then
+    # shortcut: czyta tabelę z `rex client ls`; gdy Rex opisze JSON tej komendy, przejść na JSON
+    live=$(rex client ls | awk '$0 ~ / app / && $0 !~ /connection lost/ {print $NF}')
+    [ "$(printf '%s\n' "$live" | grep -c .)" -eq 1 ] && export REX_CLIENT="$live"
+fi
+
 rex do client.theme.import path="$HOME/.config/ghostty/themes/better_dracula"
 rex do client.setting.interface.appearance.scheme value=dark
 rex do client.setting.interface.appearance.tint value=true
