@@ -36,6 +36,7 @@ Spersonalizowane środowisko pracy: kompletna konfiguracja mojego systemu i ulub
 | 📝 `neovim` | [dot_nvim](../src/dot_nvim/) |
 | 🦖 `rex` | [dot_rex](../src/dot_rex/) |
 | 🔍 `rofi` | [dot_rofi](../src/dot_rofi/) |
+| 🔑 `ssh` | [dot_ssh](../src/dot_ssh/) |
 | 🐚 `zsh` | [dot_zsh](../src/dot_zsh/) |
 | 🌟 `starship` | [dot_starship](../src/dot_starship/) |
 | 🦸 `superfile` | [dot_superfile](../src/dot_superfile/) |
