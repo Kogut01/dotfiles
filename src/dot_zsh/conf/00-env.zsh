@@ -30,3 +30,12 @@ fi
 # ------------
 bindkey -e
 ulimit -n 2048
+
+
+# ------------
+# 4. Historia
+# ------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
