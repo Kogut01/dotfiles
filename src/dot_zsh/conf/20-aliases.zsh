@@ -19,7 +19,7 @@ alias grep='grep --color=auto'
 # ----------
 # dot: pobiera zmiany z repo, uruchamia dotbota i aktualizuje wszystkie paczki brew
 dot() {
-    (( $# )) && { command dot "$@"; return; }  # z argumentami to graphviz
+    (( $# )) || [[ ! -t 0 ]] && { command dot "$@"; return; }  # z argumentami albo bez terminala to graphviz
     local repo=${${:-$HOME/.zshrc}:A:h:h:h} os=debian
     [[ $OSTYPE == darwin* ]] && os=macos
     git -C "$repo" pull --ff-only &&
