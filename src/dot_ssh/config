@@ -1,0 +1,11 @@
+# ------------------
+# 0. WSZYSTKIE HOSTY
+# ------------------
+Host *
+    IdentityAgent ~/.bitwarden-ssh-agent.sock
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%C
+    ControlPersist 10m
+    KexAlgorithms ^sntrup761x25519-sha512@openssh.com

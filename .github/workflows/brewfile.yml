@@ -1,0 +1,32 @@
+name: Brewfile
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  brewfile:
+    name: Brewfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 📥 Git -- Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🍺 Homebrew -- Check packages
+        run: |
+          bad=0
+          for f in src/dot_brew/brewfile_*; do
+              while read -r line kind name; do
+                  curl -fsS --retry 3 "https://formulae.brew.sh/api/$kind/$name.json" | jq -e '.disabled | not' >/dev/null ||
+                      { echo "::error file=$f,line=$line::$name ($kind): nie ma w Homebrew albo jest wyłączony"; bad=1; }
+              done < <(awk -F'"' '/^(brew|cask) "/ {print NR, ($1 ~ /^brew/ ? "formula" : "cask"), $2}' "$f")
+          done
+          exit "$bad"

@@ -1,0 +1,39 @@
+name: Gitleaks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: v8.30.1
+
+jobs:
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 📥 Git -- Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 📦 Gitleaks -- Install
+        run: |
+          url="https://github.com/gitleaks/gitleaks/releases/download/${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION#v}_linux_x64.tar.gz"
+          tmp=$(mktemp -d)
+          curl -fsSLo "$tmp/$file" "$url/$file"
+          curl -fsSLo "$tmp/sums.txt" "$url/gitleaks_${GITLEAKS_VERSION#v}_checksums.txt"
+          (cd "$tmp" && grep " $file\$" sums.txt | sha256sum -c -)
+          sudo tar xzf "$tmp/$file" -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: 🔐 Gitleaks -- Scan history
+        run: gitleaks git --redact --no-banner --verbose

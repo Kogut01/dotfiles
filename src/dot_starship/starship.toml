@@ -74,6 +74,7 @@ format = "[$symbol$version]($style)"
 format = "[$symbol$version]($style)"
 
 [hostname]
+ssh_only = false
 disabled = false
 format = "[ $hostname $ssh_symbol]($style)"
 ssh_symbol = " "

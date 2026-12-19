@@ -3,6 +3,7 @@
     ~/.config/rex: ./dot_rex
     ~/.config/zed/settings.json: ./dot_zed/settings.json
     ~/.hushlogin: ./dot_hushlogin/hushlogin
+    ~/.ssh/config: ./dot_ssh/config
 
 - shell:
     - command: 'if [ -z "$GITHUB_ACTIONS" ]; then brew bundle --file=./dot_brew/brewfile_macos; fi'
