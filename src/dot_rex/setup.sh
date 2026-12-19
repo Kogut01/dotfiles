@@ -1,10 +1,9 @@
 #!/bin/sh
-# shellcheck disable=SC1010 # "do" to podkomenda rex, nie pętla
+# shellcheck disable=SC1010
 
 set -eu
 
 if [ -z "${REX_CLIENT:-}" ]; then
-    # shortcut: czyta tabelę z `rex client ls`; gdy Rex opisze JSON tej komendy, przejść na JSON
     live=$(rex client ls | awk '$0 ~ / app / && $0 !~ /connection lost/ {print $NF}')
     [ "$(printf '%s\n' "$live" | grep -c .)" -eq 1 ] && export REX_CLIENT="$live"
 fi

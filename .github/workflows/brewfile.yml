@@ -22,7 +22,6 @@ jobs:
 
       - name: 🍺 Homebrew -- Check packages
         run: |
-          # shortcut: sprawdza tylko paczki z głównych repo Homebrew, przy pierwszym `tap` w Brewfile dodać obsługę tapów
           bad=0
           for f in src/dot_brew/brewfile_*; do
               while read -r line kind name; do

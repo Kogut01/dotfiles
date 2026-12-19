@@ -8,5 +8,4 @@ Host *
     ControlMaster auto
     ControlPath ~/.ssh/cm-%C
     ControlPersist 10m
-    # ssh z macOS stawia klasyczne ecdh-sha2-nistp256 na początku (/etc/ssh/crypto.conf)
     KexAlgorithms ^sntrup761x25519-sha512@openssh.com
