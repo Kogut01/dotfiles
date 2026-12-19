@@ -24,3 +24,4 @@
 # 💡 Dobrze wiedzieć
 - Istniejące pliki w miejscu linków dotbot zapisuje obok jako `*.dotbot-backup.<data>`.
 - Lokalny `~/.claude/settings.json` przy pierwszym uruchomieniu trafia do `src/dot_claude/` (poza gitem) i dostaje link.
+- `dot` aktualizuje wszystko naraz: pobiera zmiany z repo, uruchamia dotbota i aktualizuje paczki brew.

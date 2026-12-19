@@ -12,3 +12,17 @@ alias sf='spf'
 alias cat='bat'
 
 alias grep='grep --color=auto'
+
+
+# ----------
+# 1. FUNKCJE
+# ----------
+# dot: pobiera zmiany z repo, uruchamia dotbota i aktualizuje wszystkie paczki brew
+dot() {
+    (( $# )) && { command dot "$@"; return; }  # z argumentami to graphviz
+    local repo=${${:-$HOME/.zshrc}:A:h:h:h} os=debian
+    [[ $OSTYPE == darwin* ]] && os=macos
+    git -C "$repo" pull --ff-only &&
+        (cd "$repo/src" && dotbot -c dotbot.common.yml "dotbot.$os.yml") &&
+        brew update && brew upgrade
+}
