@@ -46,6 +46,7 @@ $RECYCLE.BIN/
 .wget-hsts
 .sqlite_history
 .viminfo
+*.zwc
 
 # ------------------------------------------
 # 3. Security-Sensitive Files and Credentials
